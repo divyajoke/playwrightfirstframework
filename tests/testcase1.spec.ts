@@ -7,7 +7,7 @@ test.describe('E2E - Sort and add to cart', () => {
     await page.goto('https://www.saucedemo.com/');
     await page.fill('#user-name', 'standard_user');
     await page.fill('#password', 'secret_sauce');
-    await http://page.click('#login-button');
+    await page.click('#login-button');
     await expect(page).toHaveURL(/inventory.html/);
 
     // Sort price low to high, add the first product
@@ -17,23 +17,23 @@ test.describe('E2E - Sort and add to cart', () => {
     await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
 
     // Cart
-    await http://page.click('.shopping_cart_link');
+    await page.click('.shopping_cart_link');
     await expect(page).toHaveURL(/cart.html/);
     await expect(page.locator('.cart_item .inventory_item_name')).toHaveText('Sauce Labs Onesie');
 
     // Checkout
-    await http://page.click('[data-test="checkout"]');
+    await page.click('[data-test="checkout"]');
     await page.fill('[data-test="firstName"]', 'Jane');
     await page.fill('[data-test="lastName"]', 'Smith');
     await page.fill('[data-test="postalCode"]', '500081');
-    await http://page.click('[data-test="continue"]');
+    await page.click('[data-test="continue"]');
     await expect(page.locator('.summary_subtotal_label')).toContainText('$7.99');
-    await http://page.click('[data-test="finish"]');
+    await page.click('[data-test="finish"]');
     await expect(page.locator('.complete-header')).toHaveText('Thank you for your order!');
 
     // Logout
-    await http://page.click('#react-burger-menu-btn');
-    await http://page.click('#logout_sidebar_link');
+    await page.click('#react-burger-menu-btn');
+    await page.click('#logout_sidebar_link');
     await expect(page).toHaveURL('https://www.saucedemo.com/');
   });
 
@@ -42,7 +42,7 @@ test.describe('E2E - Sort and add to cart', () => {
     await page.goto('https://www.saucedemo.com/');
     await page.fill('#user-name', 'standard_user');
     await page.fill('#password', 'secret_sauce');
-    await http://page.click('#login-button');
+    await page.click('#login-button');
     await expect(page).toHaveURL(/inventory.html/);
 
     // Sort price high to low, add the first product
@@ -52,23 +52,23 @@ test.describe('E2E - Sort and add to cart', () => {
     await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
 
     // Cart
-    await http://page.click('.shopping_cart_link');
+    await page.click('.shopping_cart_link');
     await expect(page).toHaveURL(/cart.html/);
     await expect(page.locator('.cart_item .inventory_item_name')).toHaveText('Sauce Labs Fleece Jacket');
 
     // Checkout
-    await http://page.click('[data-test="checkout"]');
+    await page.click('[data-test="checkout"]');
     await page.fill('[data-test="firstName"]', 'Jane');
     await page.fill('[data-test="lastName"]', 'Smith');
     await page.fill('[data-test="postalCode"]', '500081');
-    await http://page.click('[data-test="continue"]');
+    await page.click('[data-test="continue"]');
     await expect(page.locator('.summary_subtotal_label')).toContainText('$49.99');
-    await http://page.click('[data-test="finish"]');
+    await page.click('[data-test="finish"]');
     await expect(page.locator('.complete-header')).toHaveText('Thank you for your order!');
 
     // Logout
-    await http://page.click('#react-burger-menu-btn');
-    await http://page.click('#logout_sidebar_link');
+    await page.click('#react-burger-menu-btn');
+    await page.click('#logout_sidebar_link');
     await expect(page).toHaveURL('https://www.saucedemo.com/');
   });
 
